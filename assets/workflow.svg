@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 420" font-family="Segoe UI, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#161b22"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#58a6ff"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3fb950"/>
+      <stop offset="100%" stop-color="#238636"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#bc8cff"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="orangeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0883e"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-opacity="0.3"/>
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrowHead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#8b949e"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="840" height="420" rx="12" fill="url(#bg)"/>
+  <rect width="840" height="420" rx="12" fill="none" stroke="#30363d" stroke-width="1"/>
+
+  <!-- Title -->
+  <text x="420" y="38" text-anchor="middle" fill="#e6edf3" font-size="18" font-weight="700">Embedded C AI Code Reviewer — 工作流程</text>
+
+  <!-- Step 1: PR Trigger -->
+  <rect x="30" y="75" width="165" height="105" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="112" y="108" text-anchor="middle" fill="#58a6ff" font-size="28">📥</text>
+  <text x="112" y="132" text-anchor="middle" fill="#e6edf3" font-size="13" font-weight="700">Pull Request</text>
+  <text x="112" y="152" text-anchor="middle" fill="#8b949e" font-size="11">.c / .h 文件变更</text>
+  <text x="112" y="168" text-anchor="middle" fill="#8b949e" font-size="11">自动触发 Action</text>
+
+  <!-- Arrow 1→2 -->
+  <line x1="200" y1="128" x2="250" y2="128" stroke="#8b949e" stroke-width="2" marker-end="url(#arrowHead)"/>
+
+  <!-- Step 2: cppcheck -->
+  <rect x="262" y="75" width="165" height="105" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="344" y="108" text-anchor="middle" fill="#3fb950" font-size="28">🔍</text>
+  <text x="344" y="132" text-anchor="middle" fill="#e6edf3" font-size="13" font-weight="700">cppcheck 静态分析</text>
+  <text x="344" y="152" text-anchor="middle" fill="#8b949e" font-size="11">内存泄漏 / 空指针</text>
+  <text x="344" y="168" text-anchor="middle" fill="#8b949e" font-size="11">未初始化变量 / 越界</text>
+
+  <!-- Arrow 2→3 -->
+  <line x1="432" y1="128" x2="482" y2="128" stroke="#8b949e" stroke-width="2" marker-end="url(#arrowHead)"/>
+
+  <!-- Step 3: Embedded Rules -->
+  <rect x="494" y="75" width="165" height="105" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="576" y="108" text-anchor="middle" fill="#f0883e" font-size="28">⚙️</text>
+  <text x="576" y="132" text-anchor="middle" fill="#e6edf3" font-size="13" font-weight="700">嵌入式专项审查</text>
+  <text x="576" y="152" text-anchor="middle" fill="#8b949e" font-size="11">volatile / ISR 安全</text>
+  <text x="576" y="168" text-anchor="middle" fill="#8b949e" font-size="11">动态内存 / 寄存器对齐</text>
+
+  <!-- Arrow 3→4 (down) -->
+  <line x1="659" y1="160" x2="659" y2="210" stroke="#8b949e" stroke-width="2" marker-end="url(#arrowHead)"/>
+
+  <!-- Step 4: AI Review -->
+  <rect x="494" y="220" width="165" height="105" rx="10" fill="#161b22" stroke="#8b5cf6" stroke-width="2" filter="url(#shadow)"/>
+  <text x="576" y="253" text-anchor="middle" fill="#bc8cff" font-size="28">🤖</text>
+  <text x="576" y="277" text-anchor="middle" fill="#e6edf3" font-size="13" font-weight="700">Claude AI 审查</text>
+  <text x="576" y="297" text-anchor="middle" fill="#8b949e" font-size="11">技术警告 → 人话解读</text>
+  <text x="576" y="313" text-anchor="middle" fill="#8b949e" font-size="11">附带具体修复建议</text>
+
+  <!-- Arrow 4→5 (left) -->
+  <line x1="490" y1="273" x2="440" y2="273" stroke="#8b949e" stroke-width="2" marker-end="url(#arrowHead)"/>
+
+  <!-- Step 5: PR Comments -->
+  <rect x="262" y="220" width="165" height="105" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="344" y="253" text-anchor="middle" fill="#3fb950" font-size="28">💬</text>
+  <text x="344" y="277" text-anchor="middle" fill="#e6edf3" font-size="13" font-weight="700">PR 内联评论</text>
+  <text x="344" y="297" text-anchor="middle" fill="#8b949e" font-size="11">🚨 CRITICAL</text>
+  <text x="344" y="313" text-anchor="middle" fill="#8b949e" font-size="11">⚠️ WARNING · 💡 SUGGESTION</text>
+
+  <!-- Arrow 5→6 (left) -->
+  <line x1="258" y1="273" x2="208" y2="273" stroke="#8b949e" stroke-width="2" marker-end="url(#arrowHead)"/>
+
+  <!-- Step 6: Summary Report -->
+  <rect x="30" y="220" width="165" height="105" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="112" y="253" text-anchor="middle" fill="#e6edf3" font-size="28">📊</text>
+  <text x="112" y="277" text-anchor="middle" fill="#e6edf3" font-size="13" font-weight="700">审查汇总报告</text>
+  <text x="112" y="297" text-anchor="middle" fill="#8b949e" font-size="11">分严重度统计</text>
+  <text x="112" y="313" text-anchor="middle" fill="#8b949e" font-size="11">PR 评论区置顶</text>
+
+  <!-- Tech stack bar -->
+  <rect x="30" y="360" width="780" height="42" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="50" y="386" fill="#8b949e" font-size="12">技术栈：</text>
+  <rect x="110" y="369" width="70" height="24" rx="5" fill="#1f6feb33" stroke="#1f6feb66" stroke-width="1"/>
+  <text x="145" y="386" text-anchor="middle" fill="#58a6ff" font-size="11" font-weight="600">Python</text>
+  <rect x="192" y="369" width="78" height="24" rx="5" fill="#23863633" stroke="#23863666" stroke-width="1"/>
+  <text x="231" y="386" text-anchor="middle" fill="#3fb950" font-size="11" font-weight="600">cppcheck</text>
+  <rect x="282" y="369" width="110" height="24" rx="5" fill="#8b5cf633" stroke="#8b5cf666" stroke-width="1"/>
+  <text x="337" y="386" text-anchor="middle" fill="#bc8cff" font-size="11" font-weight="600">Claude API</text>
+  <rect x="404" y="369" width="115" height="24" rx="5" fill="#d9770633" stroke="#d9770666" stroke-width="1"/>
+  <text x="461" y="386" text-anchor="middle" fill="#f0883e" font-size="11" font-weight="600">GitHub Actions</text>
+  <rect x="531" y="369" width="70" height="24" rx="5" fill="#e6edf333" stroke="#e6edf366" stroke-width="1"/>
+  <text x="566" y="386" text-anchor="middle" fill="#e6edf3" font-size="11" font-weight="600">XML</text>
+  <rect x="613" y="369" width="65" height="24" rx="5" fill="#e6edf333" stroke="#e6edf366" stroke-width="1"/>
+  <text x="645" y="386" text-anchor="middle" fill="#e6edf3" font-size="11" font-weight="600">Regex</text>
+</svg>

@@ -9,6 +9,26 @@
 - **AI 智能解读**：调用 Anthropic Claude API，将技术警告翻译为**人话版**的审查意见，附带具体修复建议
 - **PR 内联评论**：直接在 Pull Request 的对应代码行发表评论，支持 CRITICAL / WARNING / SUGGESTION 三级 severity
 
+## 效果预览
+
+### 工作流程
+
+![工作流程](assets/workflow.svg)
+
+当 PR 中包含 `.c` / `.h` 文件变更时，GitHub Action 自动触发：cppcheck 静态分析 → 嵌入式专项规则检查 → Claude AI 智能解读 → 内联评论 + 汇总报告。
+
+### PR 内联评论效果
+
+![PR 评论](assets/pr-comment.svg)
+
+AI 审查意见直接内联到代码行，CRITICAL / WARNING / SUGGESTION 三级标注，附带问题解释和具体修复代码。
+
+### GitHub Actions 终端输出
+
+![终端输出](assets/terminal-output.svg)
+
+---
+
 ## 快速开始
 
 ### 1. 在你的仓库中添加此 Action
